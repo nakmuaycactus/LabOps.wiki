@@ -19,32 +19,9 @@ See the [enviroment setup](https://github.com/nakmuaycactus/autoAD/wiki/Environm
 See the [configuation setup](https://github.com/nakmuaycactus/autoAD/wiki/Configuration-Setup) wiki page for a detailed overview of modifying required configuations
 
 ## Instructions
+
 See the [instructions](https://github.com/nakmuaycactus/autoAD/wiki/Instructions) wiki page for a detailed overview of how to use this project
 
 ## Featured VMs
 
-Rocky Linux
-
-* Configured to have Packer, Terraform, and Ansible for recursive provisioning - This VM can act as the control node for the lab.
-
-Ubuntu Linux
-
-* Includes an intentionally vulnerable web app with vulnerabilities like susceptibility to SQLi, web shell uploads and brute force attacks. 
-
-* The VM is additionally set up with different logging types and technology, including Auditd, Auditbeat, Falco, and Apache logging.
-
-Kali Linux
-
-* Standard Kali install for now, perhaps sliver and caldera eventually
-
-Windows Server 2022
-
-* Standard Windows Server 22 install, will be a domain controller eventually
-
-Windows 10
-
-* Standard Windows 10 desktop, will be domain joined eventually
-
-Windows Server 2016
-
-* Dead broke for now...
+See the [featured VMs](https://github.com/nakmuaycactus/autoAD/wiki/Featured-VMs) wiki page for a detailed overview of how to use this project
