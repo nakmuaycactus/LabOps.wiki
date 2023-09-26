@@ -42,7 +42,7 @@ Example for Rocky 9.2
     sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
     sudo yum -y install packer
     sudo yum -y install terraform
-    pip3.11 install --include-deps ansible
+    pip3.11 install ansible
 
 **4. Clone this repository from inside your VM control node**
 
