@@ -1,6 +1,6 @@
 To get started, follow these steps to set up your environment:
 
-**1. Setup ESXi/Vcenter in your enviroment**
+**1. Setup ESXi/Vcenter in your environment**
 
 [Make a VMware account](https://customerconnect.vmware.com/home)
 
