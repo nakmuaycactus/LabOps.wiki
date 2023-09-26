@@ -1,8 +1,12 @@
 To get started, follow these steps to set up your environment:
 
-1. Ensure that ESXi/Vcenter is properly configured.
+### 1. Ensure that ESXi/Vcenter is properly configured.
 
-2. Create a new virtual machine if necessary
+Make a [vmware](https://customerconnect.vmware.com/home) account
+
+[Download](https://customerconnect.vmware.com/evalcenter?p=vsphere-eval-8) VMware vSphere Hypervisor (ESXi ISO) and VMware vCenter Server Appliance
+
+### 2. Create a new virtual machine if necessary
 
 Testing was done on a [Rocky Linux 9.2 VM](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9.2-x86_64-dvd.iso) with 200GB+ memory
 
