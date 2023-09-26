@@ -61,3 +61,9 @@ A few variables in the project need to be modified to suit each specific environ
 * packer username/password references in ansible/components/apache and ansible/components/automation.yml
 
 * rocky network configuration in ansible/components/gateway.yml
+
+ssh is required, use ssh-keygen if ssh has not been setup
+
+then cat ~/.ssh/id_rsa.pub and copy the big string in the middle and use it to replace the big string in the build section of packer/linuxTemplate.pkr.hcl
+
+Build VMDK/OVF files by running Packer
