@@ -1,5 +1,3 @@
-# Featured VMs
-
 ### Rocky Linux
 
 Configured to have Packer, Terraform, and Ansible for recursive provisioning - This VM can act as the control node for the lab.
