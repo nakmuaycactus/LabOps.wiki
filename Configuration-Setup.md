@@ -1,4 +1,4 @@
-A few variables in the project need to be modified to suit each specific enviroment.
+A few variables in the project need to be modified to suit each specific environment.
 
 **In packer/linuxTemplate.pkr.hcl and packer/linuxTemplate.pkr.hcl**
 
@@ -16,13 +16,13 @@ A few variables in the project need to be modified to suit each specific envirom
 
 * variable "http_ip" {default="192.168.3.157"} is the IP of the VM control node (packer/linuxTemplate only)
 
-**For the network / IP configuation of provisioned VMs**
+**For the network / IP configuration of provisioned VMs**
 
 * d-i netcfg in packer/http/UL-preseed.cfg
 
 * boot_command in packer/flavours/KL-pkrvars.hcl and packer/flavours/RL-pkrvars.hcl
 
-* near the top in packer/http/*-*-setup/setup.ps1 for windows 10, server 22 and server 16
+* near the top in packer/http/*-*-setup/setup.ps1 for Windows 10, Server 22 and Server 16
 
 **For the created user accounts**
 
@@ -30,7 +30,7 @@ A few variables in the project need to be modified to suit each specific envirom
 
 * user in packer/http/RL-preseed.cfg
 
-* find/replace "packer" in packer/http/*-*-setup/Autounattend.xmlfor windows 10, server 22 and server 16
+* find/replace "packer" in packer/http/*-*-setup/Autounattend.xml for Windows 10, Server 22 and Server 16
 
 **terraform/main.tf variables**
 
@@ -60,4 +60,4 @@ A few variables in the project need to be modified to suit each specific envirom
 
 * packer username/password references in ansible/components/apache and ansible/components/automation.yml
 
-* rocky network configuation in ansible/components/gateway.yml
+* rocky network configuration in ansible/components/gateway.yml
