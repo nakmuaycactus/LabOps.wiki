@@ -32,7 +32,7 @@ In the VM, go through all the installation setup and assign a static IP
 
 **3. Install the required dependencies on your local system**
 
-* Packer](https://developer.hashicorp.com/packer/tutorials/docker-get-started/get-started-install-cli)
+* [Packer](https://developer.hashicorp.com/packer/tutorials/docker-get-started/get-started-install-cli)
 
 * [Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
 
