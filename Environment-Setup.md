@@ -21,11 +21,11 @@ Download the [Rocky Linux 9.2 VM iso](https://download.rockylinux.org/pub/rocky/
 In ESXi: 
 * Upload the iso file to a datastore
 * Click Create/Register VM
-* Create a new virtual machine
-* Guest OS family and version: Linux and Red Hat Enterprise Linux 9 64bit
-* Hard Disk 1: 200GB+
-* CD/DVD Drive 1: Datastore ISO file
-* CD/DVD Media: [datastore]path/to/iso/file
+* Create a new virtual machine with the following specs
+  * Guest OS family and version: Linux and Red Hat Enterprise Linux 9 64bit
+  * Hard Disk 1: 200GB+
+  * CD/DVD Drive 1: Datastore ISO file
+  * CD/DVD Media: [datastore]path/to/iso/file
 * Navigate to the VM and power on
 
 In the VM, go through all the installation setup and assign a static IP
