@@ -12,25 +12,14 @@ This repo is a fusion of smaller initiatives, forming an ongoing journey with au
 
 ## Environment Setup
 
-See the [enviroment setup](https://github.com/nakmuaycactus/autoAD/wiki/Environment-Setup) wiki page for a detailed overview
+See the [enviroment setup](https://github.com/nakmuaycactus/autoAD/wiki/Environment-Setup) wiki page for a detailed overview of setting up the environment
 
 ## Configuation Setup
 
-See the [configuation setup](https://github.com/nakmuaycactus/autoAD/wiki/Configuration-Setup) wiki page for a detailed overview
+See the [configuation setup](https://github.com/nakmuaycactus/autoAD/wiki/Configuration-Setup) wiki page for a detailed overview of modifying required configuations
 
 ## Instructions
-
-ssh is required, use `ssh-keygen` if ssh has not been setup
-
-then `cat ~/.ssh/id_rsa.pub` and copy the big string in the middle and use it to replace the big string in the build section of packer/linuxTemplate.pkr.hcl
-
-Build VMDK/OVF files by running Packer
-
-    sh build.sh
-
-Provision VMs by running Terraform/Ansible
-
-    sh provision.sh
+See the [instructions](https://github.com/nakmuaycactus/autoAD/wiki/Instructions) wiki page for a detailed overview of how to use this project
 
 ## Featured VMs
 
