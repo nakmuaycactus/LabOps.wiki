@@ -4,17 +4,25 @@ This project aims to deploy a combined fully functional Windows Active Directory
 
 ## Features
 
-    Packer is used to create VMDK/OVF files based on (either local or remote) iso files.
+* Packer is used to create VMDK/OVF files based on (either local or remote) iso files.
     
-    Terraform is used to provision virtual machines based on Packer's exported iso files.
+* Terraform is used to provision virtual machines based on Packer's exported iso files.
 
-    Ansible is used to apply post-provisioning to Terraform's provisioned machines.
+* Ansible is used to apply post-provisioning to Terraform's provisioned machines.
 
 ## Environment Setup
 
+See the [enviroment setup](https://github.com/nakmuaycactus/autoAD/wiki/Environment-Setup) wiki page for a detailed overview
+
+## Configuation Setup
+
+See the [configuation setup](https://github.com/nakmuaycactus/autoAD/wiki/Configuation-Setup) wiki page for a detailed overview
+
 ## Instructions
 
+ssh is required, use `ssh-keygen` if ssh has not been setup
 
+then `cat ~/.ssh/id_rsa.pub` and copy the big string in the middle and use it to replace the big string in the build section of packer/linuxTemplate.pkr.hcl
 
 Build VMDK/OVF files by running Packer
 
