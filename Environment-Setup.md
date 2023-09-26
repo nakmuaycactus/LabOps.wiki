@@ -2,9 +2,9 @@ To get started, follow these steps to set up your environment:
 
 **1. Setup ESXi/Vcenter in your enviroment**
 
-[Make a vmware account](https://customerconnect.vmware.com/home)
+[Make a VMware account](https://customerconnect.vmware.com/home)
 
-Download both the VMware vSphere Hypervisor ESXi ISO and VMware vCenter Server Appliance from the [offical website](https://customerconnect.vmware.com/evalcenter?p=vsphere-eval-8)
+Download both the VMware vSphere Hypervisor ESXi ISO and VMware vCenter Server Appliance from the [official website](https://customerconnect.vmware.com/evalcenter?p=vsphere-eval-8)
 
 Further details on ESXi installation - [Installing and Setting Up ESXi](https://docs.vmware.com/en/VMware-vSphere/8.0/vsphere-esxi-installation/GUID-93D0227B-E5ED-40B0-B8E2-71141A32EB00.html)
 
@@ -14,7 +14,7 @@ A good guide on setting up vCenter and linking to ESXi - [VMware vSphere 8 - Ins
 
 Testing was done on a Rocky Linux 9.2 VM with 200GB+ memory
 
-For detailed instuctions: 
+For detailed instructions: 
 
 Download the [Rocky Linux 9.2 VM iso](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9.2-x86_64-dvd.iso) 
 
@@ -26,7 +26,7 @@ In ESXi:
 * Hard Disk 1: 200GB+
 * CD/DVD Drive 1: Datastore ISO file
 * CD/DVD Media: [datastore]path/to/iso/file
-* Naviaget to the VM and power on
+* Navigate to the VM and power on
 
 In the VM, go through all the installation setup and assign a static IP
 
