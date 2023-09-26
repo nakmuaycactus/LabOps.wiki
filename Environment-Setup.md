@@ -40,11 +40,11 @@ In the VM, go through all the installation setup and assign a static IP
 
 Example for Rocky 9.2
 
-curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo apt-key add -
-sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(lsb_release -cs) main"
-sudo apt-get update && sudo apt-get install packer
-sudo yum -y install terraform
-pip3.11 install --include-deps ansible
+    curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo apt-key add -
+    sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(lsb_release -cs) main"
+    sudo apt-get update && sudo apt-get install packer
+    sudo yum -y install terraform
+    pip3.11 install --include-deps ansible
 
 **4. Clone this repository from inside your VM control node**
 
