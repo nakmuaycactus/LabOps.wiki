@@ -5,12 +5,17 @@ This project aims to deploy a combined fully functional Windows Active Directory
 ## Features
 
     Packer is used to create VMDK/OVF files based on (either local or remote) iso files.
+    
     Terraform is used to provision virtual machines based on Packer's exported iso files.
+
     Ansible is used to apply post-provisioning to Terraform's provisioned machines.
 
 ## Environment Setup
 
 ## Instructions
+
+
+
 Build VMDK/OVF files by running Packer
 
     sh build.sh
@@ -20,6 +25,7 @@ Provision VMs by running Terraform/Ansible
     sh provision.sh
 
 ## Featured VMs
+
 [Rocky Linux](https://github.com/nakmuaycactus/autoAD#rocky-linux)
 
 Configured to have Packer, Terraform, and Ansible for recursive provisioning - This VM can act as the control node for the lab.
@@ -41,4 +47,5 @@ Standard Windows Server 22 install, will be a domain controller eventually
 Standard Windows 10 desktop, will be domain joined eventually
 
 [Windows Server 2016](https://github.com/nakmuaycactus/autoAD#windows-server-2016)
+
 Dead broke for now...
