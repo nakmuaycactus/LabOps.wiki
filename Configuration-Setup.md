@@ -54,11 +54,6 @@ In terraform/main.tf, update the following variables:
 * Configure Rocky Linux network settings in ansible/components/gateway.yml.
 
 ## SSH
-Ensure that SSH is set up. If not, use ssh-keygen to generate an SSH key, then copy the contents of ~/.ssh/id_rsa.pub and replace the relevant SSH key in the build section of packer/linuxTemplate.pkr.hcl.
+Copy the contents of ~/.ssh/id_rsa.pub and replace the relevant SSH key in the build section of packer/linuxTemplate.pkr.hcl.
 
-## Firewall
-The firewall may need to be configured or temporarily disabled for Packer to work
-
-An example for firewalld (the default firewall on Rocky Linux)
-
-    sudo systemctl stop firewalld
+    cat ~/.ssh/id_rsa.pub
