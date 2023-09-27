@@ -66,13 +66,13 @@ You'll need a VM control node to manage your infrastructure. Here's how to creat
 
 **4.1 Clone the Repository:**
 
-Clone the autoAD repository from inside your VM control node:
+Clone the LabOps repository from inside your VM control node:
 
     git clone https://github.com/nakmuaycactus/LabOps.git
 
 **4.2 Install Required Dependencies:**
 
-To work with the autoAD project, you need to install specific dependencies on your local system. Here's how to do it:
+To work with the LapOps project, you need to install specific dependencies on your local system:
 
 * Official docs for installing Packer, Terraform, and Ansible:
 
