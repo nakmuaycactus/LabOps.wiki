@@ -12,16 +12,8 @@ This repo is a fusion of smaller initiatives, forming an ongoing journey with au
 
 ## Environment Setup
 
-See the [enviroment setup](https://github.com/nakmuaycactus/autoAD/wiki/Environment-Setup) wiki page for a detailed overview of setting up the environment
+See the [enviroment setup](https://github.com/nakmuaycactus/LapOps/wiki/Environment-Setup) wiki page for a detailed overview of setting up the environment
 
 ## Configuation Setup
 
-See the [configuation setup](https://github.com/nakmuaycactus/autoAD/wiki/Configuration-Setup) wiki page for a detailed overview of modifying required configuations
-
-## Instructions
-
-See the [instructions](https://github.com/nakmuaycactus/autoAD/wiki/Instructions) wiki page for a detailed overview of how to use this project
-
-## Featured VMs
-
-See the [featured VMs](https://github.com/nakmuaycactus/autoAD/wiki/Featured-VMs) wiki page for a detailed overview of how to use this project
+See the [configuation setup](https://github.com/nakmuaycactus/LapOps/wiki/Configuration-Setup) wiki page for a detailed overview of modifying required configuations
