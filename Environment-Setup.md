@@ -1,42 +1,70 @@
-To get started, follow these steps to set up your environment:
+# Getting Started Guide
 
-**1. Setup ESXi/Vcenter in your environment**
+Follow these steps to set up your environment and start using the LabOps project
 
-[Make a VMware account](https://customerconnect.vmware.com/home)
+## 1. Setup ESXi/Vcenter
 
-Download both the VMware vSphere Hypervisor ESXi ISO and VMware vCenter Server Appliance from the [official website](https://customerconnect.vmware.com/evalcenter?p=vsphere-eval-8)
+Before you begin, ensure that you have the necessary VMware infrastructure in your environment. Here's what you need to do:
 
-Further details on ESXi installation - [Installing and Setting Up ESXi](https://docs.vmware.com/en/VMware-vSphere/8.0/vsphere-esxi-installation/GUID-93D0227B-E5ED-40B0-B8E2-71141A32EB00.html)
+**1.1 Create a VMware account:**
 
-A good guide on setting up vCenter and linking to ESXi - [VMware vSphere 8 - Installing vCenter Server 8 VCSA appliance](https://www.youtube.com/watch?v=he2_4I5JeeA)
+* If you don't already have one, sign up for a VMware account on the [official website.](https://customerconnect.vmware.com/home)
 
-**2. Setup a VM control node**
+**1.2 Download VMware Software:**
 
-Testing was done on a Rocky Linux 9.2 VM with 200GB+ memory
+* Download the following software from the [official VMware website:](https://customerconnect.vmware.com/evalcenter?p=vsphere-eval-8)
 
-For detailed instructions: 
+  * VMware vSphere Hypervisor ESXi ISO
 
-Download the [Rocky Linux 9.2 VM iso](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9.2-x86_64-dvd.iso) 
+  * VMware vCenter Server Appliance
 
-In ESXi: 
-* Upload the iso file to a datastore
-* Click Create/Register VM
-* Create a new virtual machine with the following specs
-  * Guest OS family and version: Linux and Red Hat Enterprise Linux 9 64bit
-  * Hard Disk 1: 200GB+
-  * CD/DVD Drive 1: Datastore ISO file
-  * CD/DVD Media: [datastore]path/to/iso/file
-* Navigate to the VM and power on
+**1.3 ESXi Installation:**
 
-In the VM, go through all the installation setup and assign a static IP
+* Follow the official documentation for detailed instructions on installing and setting up ESXi: [Installing and Setting Up ESXi](https://docs.vmware.com/en/VMware-vSphere/8.0/vsphere-esxi-installation/GUID-93D0227B-E5ED-40B0-B8E2-71141A32EB00.html).
 
-**3. Install the required dependencies on your local system**
+**1.4 vCenter Setup:**
 
-* [Packer](https://developer.hashicorp.com/packer/tutorials/docker-get-started/get-started-install-cli)
-* [Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
-* [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html)
+* To manage your ESXi host efficiently, set up vCenter by following this guide: [VMware vSphere 8 - Installing vCenter Server 8 VCSA Appliance](https://www.youtube.com/watch?v=he2_4I5JeeA).
 
-Example for Rocky 9.2
+# 2. Setup a VM control node
+
+You'll need a VM control node to manage your infrastructure. Here's how to create it:
+
+**2.1 Choose the control node's Operating System:**
+
+* Testing was done on a Rocky Linux 9.2 VM with 200GB+ of memory.
+
+**2.2 Download the control node ISO:**
+
+* Download the Rocky Linux 9.2 VM ISO file from the [official Rocky Linux website.](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9.2-x86_64-dvd.iso) 
+
+**2.3 VM Creation in ESXi:**
+
+* In ESXi, follow these steps:
+  * Upload the control node ISO file to a datastore.
+  * Click "Create/Register VM."
+  * Configure the VM with the following specifications:
+    * Guest OS Family and Version: Linux and Red Hat Enterprise Linux 9 64-bit (Rocky OS specific Linux version)
+    * Hard Disk 1: 200GB+
+    * CD/DVD Drive 1: Datastore ISO file
+    * CD/DVD Media: [datastore] path/to/iso/file
+  * Navigate to the VM and power it on.
+
+**2.3 VM Configuration:**
+
+* In the VM, go through all the installation setup and assign a static IP
+
+## Step 3: Install Required Dependencies
+
+To work with the autoAD project, you need to install specific dependencies on your local system. Here's how to do it:
+
+* Official docs for installing Packer, Terraform, and Ansible:
+
+  * [Packer](https://developer.hashicorp.com/packer/tutorials/docker-get-started/get-started-install-cli)
+  * [Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli)
+  * [Ansible](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html)
+
+Specifically for Rocky Linux 9.2, execute the following commands:
 
     sudo yum install -y yum-utils
     sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
@@ -44,11 +72,15 @@ Example for Rocky 9.2
     sudo yum -y install terraform
     pip3.11 install ansible
 
-**4. Clone this repository from inside your VM control node**
+## Step 4: Clone the Repository
 
-    git clone https://github.com/nakmuaycactus/autoAD.git
+Clone the autoAD repository from inside your VM control node:
 
-**5. Optionally download any necessary ISO files to store in an ESXi datastore**
+    git clone https://github.com/nakmuaycactus/LabOps.git
+
+## Step 5 (Optional): Download ISO Files
+
+By default, Packer downloads and caches the ISO files in the control node, optionally you can upload the ISO files to an ESXi datastore and point Packer to the datastore instead:
 
 * [Windows 10](https://www.microsoft.com/en-au/software-download/windows10ISO)
 * [Win Server 2022](https://info.microsoft.com/ww-landing-windows-server-2022.html)
