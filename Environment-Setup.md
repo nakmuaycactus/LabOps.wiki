@@ -2,7 +2,7 @@
 
 Follow these steps to set up your environment and start using the LabOps project
 
-## 1. Setup ESXi/Vcenter
+## Step 1: Set Up ESXi/VCenter
 
 Before you begin, ensure that you have the necessary VMware infrastructure in your environment. Here's what you need to do:
 
@@ -26,7 +26,7 @@ Before you begin, ensure that you have the necessary VMware infrastructure in yo
 
 * To manage your ESXi host efficiently, set up vCenter by following this guide: [VMware vSphere 8 - Installing vCenter Server 8 VCSA Appliance](https://www.youtube.com/watch?v=he2_4I5JeeA).
 
-# 2. Setup a VM control node
+## Step 2: Set Up a VM Control Node
 
 You'll need a VM control node to manage your infrastructure. Here's how to create it:
 
