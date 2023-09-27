@@ -32,6 +32,11 @@ Modify user account configurations in the following files:
 * user in packer/http/RL-preseed.cfg.
 * Find and replace "packer" in packer/http/--setup/Autounattend.xml for Windows 10, Server 22, and Server 16.
 
+### SSH
+Copy the contents of ~/.ssh/id_rsa.pub and replace the relevant SSH key in the build section of packer/linuxTemplate.pkr.hcl.
+
+    cat ~/.ssh/id_rsa.pub
+
 ## Terraform Configuration
 
 In terraform/main.tf, update the following variables:
@@ -52,8 +57,3 @@ In terraform/main.tf, update the following variables:
 * In ansible/rocky.yml and ansible/ubuntu.yml, update ansible_become_password.
 * Look for references to packer usernames/passwords in ansible/components/apache and ansible/components/automation.yml.
 * Configure Rocky Linux network settings in ansible/components/gateway.yml.
-
-## SSH
-Copy the contents of ~/.ssh/id_rsa.pub and replace the relevant SSH key in the build section of packer/linuxTemplate.pkr.hcl.
-
-    cat ~/.ssh/id_rsa.pub
