@@ -103,3 +103,6 @@ An example for firewalld (the default firewall on Rocky Linux)
 
     sudo systemctl stop firewalld
 
+## Step 5: Project configuration changes
+
+Continue to the [configuration setup wiki page](https://github.com/nakmuaycactus/LabOps/wiki/Configuration-Setup) for a detailed overview of modifying required configurations to get the project to work in your specific environment
