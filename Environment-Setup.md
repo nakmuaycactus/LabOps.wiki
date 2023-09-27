@@ -90,9 +90,9 @@ Specifically for Rocky Linux 9.2, execute the following commands:
     sudo dnf install ansible
 
 **4.3 SSH:**
-Generating a SSH key is required to talk to VMs to be provisioned and customised
+Generating an SSH key is required to talk to VMs to be provisioned and customised
 
-If SSH is not setup, use ssh-keygen to generate an SSH key
+If SSH is not set, use ssh-keygen to generate an SSH key
 
     ssh-keygen
 
