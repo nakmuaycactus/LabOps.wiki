@@ -1,69 +1,64 @@
-A few variables in the project need to be modified to suit each specific environment.
+# Configuration Guide
 
-**In packer/linuxTemplate.pkr.hcl and packer/linuxTemplate.pkr.hcl**
+This guide provides instructions for configuring various variables in the project to suit your specific environment. Proper configuration is essential for a smooth deployment using the autoAD project.
 
-* variable "vcenter_server" {default="192.168.3.156"} is the IP of your vCenter server
+## Packer Configuration
 
-* variable "host" {default="localhost.localdomain"} is the ESXi host where the target VM is created
+### Template
 
-* variable "username" {default="administrator@vsphere.local"} is the username of your vCenter server
+In packer/linuxTemplate.pkr.hcl and packer/windowsTemplate.pkr.hcl, you need to modify the following variables:
 
-* variable "password" {default="Thrunters1!FTW"} is the password of your vCenter server
+* vcenter_server: Set it to the IP address of your vCenter server.
+* host: Define the ESXi host where the target VM will be created.
+* username: Specify the username of your vCenter server.
+* password: Provide the password for your vCenter server.
+* datastore: Set the datastore where VMs will be built.
+* network: Define the ESXi network as seen in ESXi under networking.
+* http_ip: Specify the IP address of the VM control node (only for packer/linuxTemplate).
 
-* variable "datastore" {default="AD-VMs"} is the datastore where VMs are built to
+### Network/IP Configuration of Provisioned VMs
 
-* variable "network" {default="VM Network"} is the ESXi network as seen in ESXi under networking
+For network/IP configuration of provisioned VMs, make changes in the following files:
 
-* variable "http_ip" {default="192.168.3.157"} is the IP of the VM control node (packer/linuxTemplate only)
+* d-i netcfg in packer/http/UL-preseed.cfg.
+* boot_command in packer/flavours/KL-pkrvars.hcl and packer/flavours/RL-pkrvars.hcl.
+* Near the top of packer/http/--setup/setup.ps1 for Windows 10, Server 22, and Server 16.
 
-**For the network / IP configuration of provisioned VMs**
+### User Accounts
 
-* d-i netcfg in packer/http/UL-preseed.cfg
+Modify user account configurations in the following files:
 
-* boot_command in packer/flavours/KL-pkrvars.hcl and packer/flavours/RL-pkrvars.hcl
+* d-i passwd in packer/http/UL-preseed.cfg and packer/http/KL-preseed.cfg.
+* user in packer/http/RL-preseed.cfg.
+* Find and replace "packer" in packer/http/--setup/Autounattend.xml for Windows 10, Server 22, and Server 16.
 
-* near the top in packer/http/*-*-setup/setup.ps1 for Windows 10, Server 22 and Server 16
+## Terraform Configuration
 
-**For the created user accounts**
+In terraform/main.tf, update the following variables:
 
-* d-i passwd in packer/http/UL-preseed.cfg and packer/http/KL-preseed.cfg
+* vsphere_server: Set it to the IP address of your vCenter server.
+* user: Specify the vCenter username.
+* password: Provide the vCenter password.
+* Datacenter (ESXi datacenter)
+* packer-testing (ESXi datastore)
+* Resources (ESXi resource-pool)
+* 192.168.3.150 (ESXi IP)
+* VM Network (ESXi network)
 
-* user in packer/http/RL-preseed.cfg
+## Ansible Configuration
 
-* find/replace "packer" in packer/http/*-*-setup/Autounattend.xml for Windows 10, Server 22 and Server 16
+* In hosts, set ansible_ssh_host, ansible_user=packer, ansible_ssh_pass=packer, and ansible_password.
+* In ansible/esxi.yml, change the hostname, username, and password to match your ESXi details.
+* In ansible/rocky.yml and ansible/ubuntu.yml, update ansible_become_password.
+* Look for references to packer usernames/passwords in ansible/components/apache and ansible/components/automation.yml.
+* Configure Rocky Linux network settings in ansible/components/gateway.yml.
 
-**terraform/main.tf variables**
+## SSH
+Ensure that SSH is set up. If not, use ssh-keygen to generate an SSH key, then copy the contents of ~/.ssh/id_rsa.pub and replace the relevant SSH key in the build section of packer/linuxTemplate.pkr.hcl.
 
-* vsphere_server = "192.168.3.156" #vCenter server IP
+## Firewall
+The firewall may need to be configured or temporarily disabled for Packer to work
 
-* user = "administrator@vsphere.local" #vCenter username
+An example for firewalld (the default firewall on Rocky Linux)
 
-* password = "Thrunters1!FTW" #vCenter password
-
-* name = "Datacenter" #ESXi datacenter
-
-* name = "packer-testing" #ESXi datastore
-
-* name = "Resources" #ESXi resource-pool 
-
-* name = "192.168.3.150" #ESXi IP
-
-* name = "VM Network" # ESXi network
-
-**ansible variables**
-
-* in hosts: ansible_ssh_host, ansible_user=packer, ansible_ssh_pass=packer, ansible_password
-
-* in ansible/esxi.yml change hostname, username, password to ESXi details
-
-* in ansible/rocky.yml and ansible/ubuntu.yml: ansible_become_password
-
-* packer username/password references in ansible/components/apache and ansible/components/automation.yml
-
-* rocky network configuration in ansible/components/gateway.yml
-
-ssh is required, use ssh-keygen if ssh has not been setup
-
-then cat ~/.ssh/id_rsa.pub and copy the big string in the middle and use it to replace the big string in the build section of packer/linuxTemplate.pkr.hcl
-
-Build VMDK/OVF files by running Packer
+    sudo systemctl stop firewalld
