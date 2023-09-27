@@ -6,11 +6,11 @@ Hopefully you'll find valuable information here to help you make the most of Lab
 
 ## [Environment Setup](https://github.com/nakmuaycactus/LabOps/wiki/Home/cdf2271329564627a7576c9e9bd5f1880e666097#environment-setup)
 
-See the [enviroment setup wiki page](https://github.com/nakmuaycactus/LabOps/wiki/Environment-Setup) for a detailed overview  of setting up the environment
+Start at the [enviroment setup wiki page](https://github.com/nakmuaycactus/LabOps/wiki/Environment-Setup) for a detailed overview  of setting up the environment
 
 ## [Configuation Setup](https://github.com/nakmuaycactus/LabOps/wiki/Home/cdf2271329564627a7576c9e9bd5f1880e666097#configuation-setup)
 
-See the [configuation setup wiki page](https://github.com/nakmuaycactus/LabOps/wiki/Configuration-Setup) for a detailed overview of modifying required configuations
+Continue at the [configuation setup wiki page](https://github.com/nakmuaycactus/LabOps/wiki/Configuration-Setup) for a detailed overview of modifying required configuations
 
 ## Logging Setup
 
