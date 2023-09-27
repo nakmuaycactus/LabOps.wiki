@@ -26,19 +26,30 @@ Before you begin, ensure that you have the necessary VMware infrastructure in yo
 
 * To manage your ESXi host efficiently, set up vCenter by following this guide: [VMware vSphere 8 - Installing vCenter Server 8 VCSA Appliance](https://www.youtube.com/watch?v=he2_4I5JeeA).
 
-## Step 2: Set Up a VM Control Node
+## Step 2: (Optional): Download ISO Files
+
+Packer downloads and caches the ISO files in the control node itself by default, optionally you can upload the ISO files to an ESXi datastore and point Packer to the datastore instead:
+
+* [Windows 10](https://www.microsoft.com/en-au/software-download/windows10ISO)
+* [Win Server 2022](https://info.microsoft.com/ww-landing-windows-server-2022.html)
+* [Win Server 2016](https://info.microsoft.com/ww-landing-windows-server-2016.html)
+* [Ubuntu Linux](https://releases.ubuntu.com/16.04/ubuntu-16.04.7-server-amd64.iso)
+* [Rocky Linux](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9.2-x86_64-dvd.iso)
+* [Kali Linux](https://cdimage.kali.org/kali-2023.3/kali-linux-2023.3-installer-amd64.iso)
+
+## Step 3: Set Up a VM Control Node
 
 You'll need a VM control node to manage your infrastructure. Here's how to create it:
 
-**2.1 Choose the control node's Operating System:**
+**3.1 Choose the control node's Operating System:**
 
 * Testing was done on a Rocky Linux 9.2 VM with 200GB+ of memory.
 
-**2.2 Download the control node ISO:**
+**3.2 Download the control node ISO:**
 
 * Download the Rocky Linux 9.2 VM ISO file from the [official Rocky Linux website.](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9.2-x86_64-dvd.iso) 
 
-**2.3 VM Creation in ESXi:**
+**3.3 VM Creation in ESXi:**
 
 * In ESXi, follow these steps:
   * Upload the control node ISO file to a datastore.
@@ -49,12 +60,17 @@ You'll need a VM control node to manage your infrastructure. Here's how to creat
     * CD/DVD Drive 1: Datastore ISO file
     * CD/DVD Media: [datastore] path/to/iso/file
   * Navigate to the VM and power it on.
+  * In the VM, go through all the installation setup and assign a static IP
 
-**2.3 VM Configuration:**
+## Step 4: VM Configuration
 
-* In the VM, go through all the installation setup and assign a static IP
+**4.1 Clone the Repository:**
 
-## Step 3: Install Required Dependencies
+Clone the autoAD repository from inside your VM control node:
+
+    git clone https://github.com/nakmuaycactus/LabOps.git
+
+**4.2 Install Required Dependencies:**
 
 To work with the autoAD project, you need to install specific dependencies on your local system. Here's how to do it:
 
@@ -70,21 +86,20 @@ Specifically for Rocky Linux 9.2, execute the following commands:
     sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/RHEL/hashicorp.repo
     sudo yum -y install packer
     sudo yum -y install terraform
-    pip3.11 install ansible
+    sudo dnf install epel-release
+    sudo dnf install ansible
 
-## Step 4: Clone the Repository
+**4.3 SSH:**
+Generating a SSH key is required to talk to VMs to be provisioned and customised
 
-Clone the autoAD repository from inside your VM control node:
+If SSH is not setup, use ssh-keygen to generate an SSH key
 
-    git clone https://github.com/nakmuaycactus/LabOps.git
+    ssh-keygen
 
-## Step 5 (Optional): Download ISO Files
+**4.4 Firewall:**
+The firewall may need to be configured or temporarily disabled for Packer to work
 
-Packer downloads and caches the ISO files in the control node itself by default, optionally you can upload the ISO files to an ESXi datastore and point Packer to the datastore instead:
+An example for firewalld (the default firewall on Rocky Linux)
 
-* [Windows 10](https://www.microsoft.com/en-au/software-download/windows10ISO)
-* [Win Server 2022](https://info.microsoft.com/ww-landing-windows-server-2022.html)
-* [Win Server 2016](https://info.microsoft.com/ww-landing-windows-server-2016.html)
-* [Ubuntu Linux](https://releases.ubuntu.com/16.04/ubuntu-16.04.7-server-amd64.iso)
-* [Rocky Linux](https://download.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9.2-x86_64-dvd.iso)
-* [Kali Linux](https://cdimage.kali.org/kali-2023.3/kali-linux-2023.3-installer-amd64.iso)
+    sudo systemctl stop firewalld
+
