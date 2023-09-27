@@ -1,12 +1,12 @@
 # Configuration Guide
 
-This guide provides instructions for configuring various variables in the project to suit your specific environment. Proper configuration is essential for a smooth deployment using the autoAD project.
+This guide provides instructions for configuring various variables in the project to suit your specific environment.
 
 ## Packer Configuration
 
 ### Template
 
-In packer/linuxTemplate.pkr.hcl and packer/windowsTemplate.pkr.hcl, you need to modify the following variables:
+In packer/linuxTemplate.pkr.hcl and packer/windowsTemplate.pkr.hcl, modify the following variables:
 
 * vcenter_server: Set it to the IP address of your vCenter server.
 * host: Define the ESXi host where the target VM will be created.
