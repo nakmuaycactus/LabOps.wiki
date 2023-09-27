@@ -80,7 +80,7 @@ Clone the autoAD repository from inside your VM control node:
 
 ## Step 5 (Optional): Download ISO Files
 
-By default, Packer downloads and caches the ISO files in the control node by itself, optionally you can upload the ISO files to an ESXi datastore and point Packer to the datastore instead:
+Packer downloads and caches the ISO files in the control node itself by default, optionally you can upload the ISO files to an ESXi datastore and point Packer to the datastore instead:
 
 * [Windows 10](https://www.microsoft.com/en-au/software-download/windows10ISO)
 * [Win Server 2022](https://info.microsoft.com/ww-landing-windows-server-2022.html)
