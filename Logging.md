@@ -12,7 +12,7 @@
 
 # Windows logging
 
-This is a guide on how to set it up manually because we haven't automated it yet.
+This is a guide on how to set it up manually because we haven't automated it yet
 
 ## Log forwarding in the domain
 
