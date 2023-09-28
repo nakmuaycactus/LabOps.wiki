@@ -4,11 +4,11 @@ This space is designed to provide comprehensive documentation, guides, and resou
 
 Hopefully you'll find valuable information here to help you make the most of LabOps. 
 
-## [Environment Setup]
+## Environment Setup
 
 Start at the [enviroment setup wiki page](https://github.com/nakmuaycactus/LabOps/wiki/Environment-Setup) for a detailed overview  of setting up the environment
 
-## [Configuation Setup]
+## Configuation Setup
 
 Continue at the [configuation setup wiki page](https://github.com/nakmuaycactus/LabOps/wiki/Configuration-Setup) for a detailed overview of modifying required configuations
 
