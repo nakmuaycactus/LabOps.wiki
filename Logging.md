@@ -18,7 +18,7 @@ This is a guide on how to set it up manually because we haven't automated it yet
 
 ## Group policy configuration for enriched logs
 
-Some very important events - such as process creation (EVID 4688) - are disabled by default. The following table contains an ideal Group Policy setup for log sources. Each policy name will not only generate the event ID (EVID) stipulated, but other accompanying events that will aid investigations.
+Some very important events - such as process creation (EVID 4688) - are disabled by default. The following table contains an ideal Group Policy setup for log sources. Each policy name will not only generate the event ID (EVID) stipulated but also other accompanying events that will aid investigations.
 
 | Type | Policy path | Policy name | State | Module names |
 |---|---|---|---|---|
