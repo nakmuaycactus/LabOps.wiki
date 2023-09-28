@@ -4,72 +4,61 @@ This guide provides instructions for configuring various variables in the projec
 
 ## Packer Configuration
 
-### All VMs
+### ESXi / vCenter details
 
 In packer/linuxTemplate.pkr.hcl and packer/windowsTemplate.pkr.hcl, modify the following variables:
 
-* vCenter details
+* For vCenter
   * vcenter_server: Set it to the IP address of your vCenter server
   * username: Specify the username of your vCenter server
   * password: Provide the password for your vCenter server
 
-* ESXi details
+* For ESXi
   * host: Define the ESXi host where the target VM will be created
   * datastore: Set the datastore where VMs will be built
   * network: Define the ESXi network as seen in ESXi under networking
   * http_ip: Specify the IP address of the VM control node (only for packer/linuxTemplate)
 
-### Network/IP Configuration of Provisioned VMs
-
-Modify network/IP configurations in the following files:
-
-* For Ubuntu
-  * d-i netcfg in packer/http/UL-preseed.cfg
-
-* For Rocky
-  * boot_command in packer/flavours/RL-pkrvars.hcl
-
-* For Kali
-  * boot_command in packer/flavours/KL-pkrvars.hcl
-
-* For Windows 10
-  * Find and replace "packer" in packer/http/win-10-setup/setup.ps1
-
-* For Windows Server 22
-  * Find and replace "packer" in packer/http/ser-22-setup/setup.ps1
-
-* For Windows Server 16
-  * Find and replace "packer" in packer/http/ser-16-setup/setup.ps1
-
-### User Accounts
-
-Modify user account configurations in the following files:
-
-* For Ubuntu
-  * d-i passwd in packer/http/UL-preseed.cfg
-  * ssh_username and ssh_password in packer/flavours/UL-pkrvars.hcl
-
-* For Rocky
-  * user in packer/http/RL-ks.cfg
-  * ssh_username and ssh_password in packer/flavours/RL-pkrvars.hcl
-
-* For Kali
-  * d-i passwd in packer/http/KL-preseed.cfg
-  * ssh_username and ssh_password in packer/flavours/KL-pkrvars.hcl
-
-* For Windows 10
-  * Find and replace "packer" in packer/http/win-10-setup/Autounattend.xml
-
-* For Windows Server 22
-  * Find and replace "packer" in packer/http/ser-22-setup/Autounattend.xml
-
-* For Windows Server 16
-  * Find and replace "packer" in packer/http/ser-16-setup/Autounattend.xml
-
-### SSH
+#### SSH
 Copy the contents of ~/.ssh/id_rsa.pub and replace the relevant SSH key in the build section of packer/linuxTemplate.pkr.hcl.
 
     cat ~/.ssh/id_rsa.pub
+
+### Individual VMs
+
+* For Ubuntu
+  * Modify network/IP configurations:
+    * d-i netcfg in packer/http/UL-preseed.cfg
+  * Modify user account configurations:
+    * d-i passwd in packer/http/UL-preseed.cfg
+    * ssh_username and ssh_password in packer/flavours/UL-pkrvars.hcl
+* For Rocky
+  * Modify network/IP configurations:
+    * boot_command in packer/flavours/RL-pkrvars.hcl
+  * Modify user account configurations:
+    * user in packer/http/RL-ks.cfg
+    * ssh_username and ssh_password in packer/flavours/RL-pkrvars.hcl
+* For Kali
+  * Modify network/IP configurations:
+    * boot_command in packer/flavours/KL-pkrvars.hcl
+  * Modify user account configurations:
+    * d-i passwd in packer/http/KL-preseed.cfg
+    * ssh_username and ssh_password in packer/flavours/KL-pkrvars.hcl
+* For Windows 10
+  * Modify network/IP configurations:
+    * Find and replace "packer" in packer/http/win-10-setup/setup.ps1
+  * Modify user account configurations:
+    * Find and replace "packer" in packer/http/win-10-setup/Autounattend.xml
+* For Windows Server 22
+  * Modify network/IP configurations:
+    * Find and replace "packer" in packer/http/ser-22-setup/setup.ps1
+  * Modify user account configurations:
+    * Find and replace "packer" in packer/http/ser-22-setup/Autounattend.xml
+* For Windows Server 16
+  * Modify network/IP configurations:
+    * Find and replace "packer" in packer/http/ser-16-setup/setup.ps1
+  * Modify user account configurations:
+    * Find and replace "packer" in packer/http/ser-16-setup/Autounattend.xml
 
 ## Terraform Configuration
 
