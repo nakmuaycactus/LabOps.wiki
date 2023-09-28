@@ -4,7 +4,7 @@ Follow these steps to set up your environment and start using the LabOps project
 
 ## Step 1: Set Up ESXi/VCenter
 
-Before you begin, ensure that you have the necessary VMware infrastructure in your environment. Here's what you need to do:
+Before you begin, ensure that you have the necessary VMware infrastructure in your environment:
 
 **1.1 Create a VMware account:**
 
@@ -20,11 +20,11 @@ Before you begin, ensure that you have the necessary VMware infrastructure in yo
 
 **1.3 ESXi Installation:**
 
-* Follow the official documentation for detailed instructions on installing and setting up ESXi: [Installing and Setting Up ESXi](https://docs.vmware.com/en/VMware-vSphere/8.0/vsphere-esxi-installation/GUID-93D0227B-E5ED-40B0-B8E2-71141A32EB00.html).
+* Follow the official documentation for detailed instructions on installing and setting up ESXi: [Installing and Setting Up ESXi](https://docs.vmware.com/en/VMware-vSphere/8.0/vsphere-esxi-installation/GUID-93D0227B-E5ED-40B0-B8E2-71141A32EB00.html)
 
 **1.4 vCenter Setup:**
 
-* To manage your ESXi host efficiently, set up vCenter by following this guide: [VMware vSphere 8 - Installing vCenter Server 8 VCSA Appliance](https://www.youtube.com/watch?v=he2_4I5JeeA).
+* To manage your ESXi host efficiently, set up vCenter by following this guide: [VMware vSphere 8 - Installing vCenter Server 8 VCSA Appliance](https://www.youtube.com/watch?v=he2_4I5JeeA)
 
 ## Step 2: (Optional): Download ISO Files
 
@@ -43,7 +43,7 @@ You'll need a VM control node to manage your infrastructure. Here's how to creat
 
 **3.1 Choose the control node's Operating System:**
 
-* Testing was done on a Rocky Linux 9.2 VM with 200GB+ of memory.
+* Testing was done on a Rocky Linux 9.2 VM with 200GB+ of memory
 
 **3.2 Download the control node ISO:**
 
@@ -52,14 +52,14 @@ You'll need a VM control node to manage your infrastructure. Here's how to creat
 **3.3 VM Creation in ESXi:**
 
 * In ESXi, follow these steps:
-  * Upload the control node ISO file to a datastore.
-  * Click "Create/Register VM."
+  * Upload the control node ISO file to a datastore
+  * Click "Create/Register VM"
   * Configure the VM with the following specifications:
     * Guest OS Family and Version: Linux and Red Hat Enterprise Linux 9 64-bit (Rocky OS specific Linux version)
     * Hard Disk 1: 200GB+
     * CD/DVD Drive 1: Datastore ISO file
     * CD/DVD Media: [datastore] path/to/iso/file
-  * Navigate to the VM and power it on.
+  * Navigate to the VM and power it on
   * In the VM, go through all the installation setup and assign a static IP
 
 ## Step 4: VM Configuration
