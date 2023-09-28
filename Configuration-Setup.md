@@ -75,14 +75,17 @@ Copy the contents of ~/.ssh/id_rsa.pub and replace the relevant SSH key in the b
 
 In terraform/main.tf, update the following variables:
 
-* vsphere_server: Set it to the IP address of your vCenter server.
-* user: Specify the vCenter username.
-* password: Provide the vCenter password.
-* Datacenter (ESXi datacenter)
-* packer-testing (ESXi datastore)
-* Resources (ESXi resource-pool)
-* 192.168.3.150 (ESXi IP)
-* VM Network (ESXi network)
+* vCenter details
+  * vsphere_server: Set it to the IP address of your vCenter server.
+  * user: Specify the vCenter username.
+  * password: Provide the vCenter password.
+
+* ESXi details
+  * Datacenter (ESXi datacenter)
+  * packer-testing (ESXi datastore)
+  * Resources (ESXi resource-pool)
+  * 192.168.3.150 (ESXi IP)
+  * VM Network (ESXi network)
 
 ## Ansible Configuration
 
