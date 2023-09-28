@@ -15,3 +15,7 @@ Continue at the [configuration setup wiki page](https://github.com/nakmuaycactus
 ## Logging Setup
 
 See the [logging setup wiki page](https://github.com/nakmuaycactus/LabOps/wiki/Configuration-Setup) for a detailed overview of the automated logging setup
+
+## Adversary Simulation PoC
+
+See the [adversary simulation PoC wiki page](https://github.com/nakmuaycactus/LabOps/wiki/Adversary-simulation-PoC) for a detailed overview of a custom Sliver C2 stager
